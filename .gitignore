@@ -5,3 +5,7 @@
 *.suo
 *.log
 .env
+# Project planning and documentation
+/implementation_plan.md
+/docs/
+
