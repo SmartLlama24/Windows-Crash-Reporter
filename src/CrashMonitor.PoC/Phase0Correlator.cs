@@ -17,6 +17,12 @@ public sealed class Phase0Correlator
     private readonly List<ObservedProcessEvent> starts = [];
     private readonly List<ObservedCrashEvent> crashes = [];
     private readonly Dictionary<ObservedCrashEvent, CorrelationObservation> previous = [];
+    private readonly Action<string> warning;
+
+    public Phase0Correlator(Action<string>? warning = null)
+    {
+        this.warning = warning ?? Console.Error.WriteLine;
+    }
 
     public IReadOnlyList<CorrelationObservation> ObserveProcess(ObservedProcessEvent process)
     {
@@ -31,7 +37,7 @@ public sealed class Phase0Correlator
             if (starts.Count == 4096)
             {
                 starts.RemoveAt(0);
-                Console.Error.WriteLine("Phase 0 correlation: oldest process start evicted; matches may be incomplete.");
+                warning("Phase 0 correlation: oldest process start evicted; matches may be incomplete.");
             }
 
             starts.Add(process);
@@ -55,7 +61,7 @@ public sealed class Phase0Correlator
             {
                 previous.Remove(crashes[0]);
                 crashes.RemoveAt(0);
-                Console.Error.WriteLine("Phase 0 correlation: oldest crash event evicted; matches may be incomplete.");
+                warning("Phase 0 correlation: oldest crash event evicted; matches may be incomplete.");
             }
 
             crashes.Add(crash);

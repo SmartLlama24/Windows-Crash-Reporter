@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace CrashMonitor.PoC;
 
 public enum ObservedProcessAction
@@ -40,24 +38,3 @@ public sealed record ObservedCrashEvent(
     string? ReportPath = null,
     DateTimeOffset? ProcessCreationTime = null,
     long? EventRecordId = null);
-
-public static class StructuredConsole
-{
-    public static void WriteProcessEvent(ObservedProcessEvent observed)
-    {
-        Console.WriteLine(JsonSerializer.Serialize(observed));
-    }
-
-    public static void WriteCrashEvent(ObservedCrashEvent observed)
-    {
-        Console.WriteLine(JsonSerializer.Serialize(observed));
-    }
-
-    public static void WriteCorrelations(IEnumerable<CorrelationObservation> observations)
-    {
-        foreach (var observation in observations)
-        {
-            Console.WriteLine(JsonSerializer.Serialize(observation));
-        }
-    }
-}

@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/CrashMonitor.PoC/CrashMonitor.PoC.csproj" />
+    <ProjectReference Include="../../tools/DumpAnalysisPoC/DumpAnalysisPoC.csproj" />
   </ItemGroup>
 
 </Project>
